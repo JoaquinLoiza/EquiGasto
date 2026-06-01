@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Gastos</title>
+  <meta name="description" content="Divide gastos proporcionalmente según ingresos">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <label class="theme-toggle" id="themeToggle">
+    <input type="checkbox" id="themeCheckbox">
+    <span class="toggle-switch">
+      <span class="toggle-icons">
+        <img class="icon-sun" src="./assets/sun.svg" alt="" width="16" height="16">
+        <img class="icon-moon" src="./assets/moon.svg" alt="" width="16" height="16">
+      </span>
+    </span>
+  </label>
+
+  <main class="layout" id="layout">
+    <section class="card input-card" aria-labelledby="formTitle">
+      <header class="header">
+        <h1 id="formTitle">Calculadora de Gastos</h1>
+        <p>Dividí gastos equitativamente según ingresos</p>
+      </header>
+
+      <form id="expenseForm" onsubmit="return false;">
+        <div class="input-group">
+          <label for="expenseName">Nombre del gasto (opcional)</label>
+          <div class="input-wrapper">
+            <input type="text" id="expenseName" placeholder="Ej: Alquiler, Servicios, Compras">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="income1">Ingresos Persona 1</label>
+          <div class="input-wrapper">
+            <span aria-hidden="true">$</span>
+            <input type="text" id="income1" placeholder="0" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="income2">Ingresos Persona 2</label>
+          <div class="input-wrapper">
+            <span aria-hidden="true">$</span>
+            <input type="text" id="income2" placeholder="0" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="expenseAmount">Monto del gasto</label>
+          <div class="input-wrapper">
+            <span aria-hidden="true">$</span>
+            <input type="text" id="expenseAmount" placeholder="0" inputmode="decimal">
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="calculateBtn">Calcular</button>
+        <button type="button" class="btn btn-reset" id="resetBtn">Limpiar</button>
+      </form>
+    </section>
+
+    <section class="card result-card" id="resultCard" aria-labelledby="resultTitle">
+      <header class="result-header">
+        <h2 id="resultTitle">Resultados</h2>
+      </header>
+
+      <div class="result-section">
+        <article class="result-person" aria-label="Persona 1">
+          <div class="person-name">Persona 1</div>
+          <div class="person-amount" id="payment1">$0</div>
+          <div class="person-percent" id="percent1">0%</div>
+          <div class="bar-container">
+            <div class="bar bar-1" id="bar1" style="width: 0%"></div>
+          </div>
+        </article>
+
+        <article class="result-person" aria-label="Persona 2">
+          <div class="person-name">Persona 2</div>
+          <div class="person-amount" id="payment2">$0</div>
+          <div class="person-percent" id="percent2">0%</div>
+          <div class="bar-container">
+            <div class="bar bar-2" id="bar2" style="width: 0%"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="result-total">
+        <span class="total-label" id="totalLabel">Total gasto</span>
+        <span class="total-amount" id="totalAmount">$0</span>
+      </div>
+
+      <div class="result-formula">
+        <h3 class="formula-title">Cómo se calculó:</h3>
+        
+        <div class="formula-card">
+          <div class="formula-card-title">Total de ingresos</div>
+          <div class="formula-card-content" id="formulaIncomes"></div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-card-title">Persona 1</div>
+          <div class="formula-card-content" id="formulaPerson1"></div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-card-title">Persona 2</div>
+          <div class="formula-card-content" id="formulaPerson2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./scripts/script.js"></script>
+</body>
+</html>
