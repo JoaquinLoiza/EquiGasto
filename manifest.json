@@ -1,6 +1,6 @@
 {
-  "name": "Calculadora de Gastos",
-  "short_name": "Calc Gastos",
+  "name": "EquiGasto",
+  "short_name": "EquiGasto",
   "description": "Divide gastos proporcionalmente según ingresos",
   "start_url": "./index.html",
   "display": "standalone",
